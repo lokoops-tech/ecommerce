@@ -47,7 +47,7 @@ router.post("/signup", async (req, res) => {
 
         // Check if maximum admin limit is reached
         const adminCount = await Admin.countDocuments();
-        if (adminCount >= 4) {
+        if (adminCount >= 5) {
             return res.status(403).json({ success: false, message: "Maximum of 4 admins reached. No more signups allowed." });
         }
 
